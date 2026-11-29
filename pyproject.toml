@@ -1,0 +1,68 @@
+[project]
+name = "swidgetoutlets"
+version = "0.1.0"
+description = "Local push Home Assistant integration for Swidget outlets"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14.2"
+dependencies = ["aiohttp==3.14.5"]
+
+[dependency-groups]
+dev = [
+  "homeassistant==2026.11.3",
+  "pytest-homeassistant==2026.11.3",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.6",
+  "mypy==2.4.1",
+  "pylint==4.1.5",
+  "pre-commit==4.7.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py314"
+extend-exclude = [".tools", ".uv-cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC", "RUF", "D"]
+ignore = ["E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["custom_components/swidgetoutlets"]
+
+[tool.pylint.main]
+py-version = "3.14"
+
+[tool.pylint.messages_control]
+disable = ["too-few-public-methods", "too-many-instance-attributes", "duplicate-code", "line-too-long"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:respx --strict-markers --cov=custom_components.swidgetoutlets --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=95"
+filterwarnings = [
+  "error:.*never awaited.*:RuntimeWarning",
+  "error::ResourceWarning",
+  "error::pytest.PytestUnraisableExceptionWarning",
+  "error:.*:DeprecationWarning:custom_components.swidgetoutlets.*",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["custom_components.swidgetoutlets"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95

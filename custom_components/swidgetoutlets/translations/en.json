@@ -1,0 +1,29 @@
+{
+  "title": "Swidget Outlets",
+  "config": {
+    "step": {
+      "user": {"title": "Connect an outlet", "description": "Enter the outlet address and local access key. Leave the key blank if none is configured.", "data": {"host": "Host", "password": "Access key"}},
+      "reauth_confirm": {"title": "Update the access key", "data": {"host": "Host", "password": "Access key"}},
+      "reconfigure": {"title": "Change outlet connection", "data": {"host": "Host", "password": "Access key"}}
+    },
+    "error": {
+      "invalid_host": "Enter a hostname or IP address without a scheme, port, or path.",
+      "authentication_failed": "The outlet rejected its access key.",
+      "connection_failed": "The outlet could not be reached.",
+      "invalid_document": "The outlet returned an unsupported response.",
+      "unsupported_outlet": "Only Swidget outlet hosts are supported."
+    },
+    "abort": {
+      "already_configured": "This outlet already has a configuration entry.",
+      "already_in_progress": "Setup is already in progress for this outlet.",
+      "different_outlet": "This address belongs to a different outlet. Add it separately.",
+      "reauth_successful": "The access key has been updated.",
+      "reconfigure_successful": "The outlet connection has been updated."
+    }
+  },
+  "entity": {
+    "switch": {"receptacle": {"name": "Receptacle {channel}"}},
+    "sensor": {"power": {"name": "Power {channel}"}, "signal": {"name": "Wi-Fi signal"}}
+  },
+  "exceptions": {"operation_failed": {"message": "The outlet operation failed. Check connectivity and the access key before trying again."}}
+}
