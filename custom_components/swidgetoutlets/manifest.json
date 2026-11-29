@@ -1,6 +1,7 @@
 {
   "domain": "swidgetoutlets",
   "name": "Swidget Outlets",
+  "categories": ["plugs_switches"],
   "codeowners": ["@mefranklin6"],
   "config_flow": true,
   "documentation": "https://github.com/mefranklin6/swidgetoutlets",
