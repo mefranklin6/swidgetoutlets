@@ -18,7 +18,7 @@ This first release deliberately defers USB/environmental/motion insert entities,
 
 Requires Home Assistant **2026.11.3+**; automated tests target exactly 2026.11.3. Future Core releases are not yet verified.
 
-1. After publishing `https://github.com/mefranklin6/swidgetoutlets`, add that URL under Marketplace/HACS **Custom repositories**, type **Integration**.
+1. Add `https://github.com/mefranklin6/swidgetoutlets` under Marketplace/HACS **Custom repositories**, type **Integration**.
 2. Install **Swidget Outlets** and restart Home Assistant.
 3. Choose **Settings â†’ Devices & services â†’ Add integration â†’ Swidget Outlets**.
 4. Enter the outlet's IP/hostname and access key. Leave the key blank if none is configured. Use a bare address without a scheme, port, or path.

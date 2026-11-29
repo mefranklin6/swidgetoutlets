@@ -1,8 +1,8 @@
 # Release checklist
 
-- [ ] Review [PROVENANCE.md](PROVENANCE.md) and retain the MIT license and acknowledgments. No old repository files or Git history should be imported into this standalone project.
+- [x] Review [PROVENANCE.md](PROVENANCE.md) and retain the MIT license and acknowledgments. No old repository files or Git history should be imported into this standalone project.
 - [ ] Pass lint, formatting, strict typing, Pylint, tests, coverage gates, packaging, hassfest, and Marketplace validation.
-- [ ] Create the planned GitHub repository and publish this directory's contents when ready. No remote, commit, push, or release is created automatically.
+- [x] Create the public GitHub repository and publish the standalone project without importing the predecessor's Git history.
 - [ ] Match `manifest.json`, project version, and GitHub release version (`0.1.0`).
 - [ ] Install through the custom Marketplace repository URL, restart, and add the outlet manually.
 - [ ] Verify one controllable receptacle and both power readings, including zero and a known load.
