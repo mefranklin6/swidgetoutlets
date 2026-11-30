@@ -1,6 +1,10 @@
 # Swidget Outlets
 
-A small Home Assistant integration for Swidget Wi-Fi outlets. It uses the manufacturer's local protocol, with no cloud dependency. This standalone project contains a newly written outlet runtime and no inherited Git history. It is not affiliated with Swidget or Home Assistant. See [development provenance](PROVENANCE.md).
+A small Home Assistant integration for Swidget Wi-Fi outlets. It uses the manufacturer's local protocol, with no cloud dependency. This standalone project contains a newly written outlet runtime and no inherited code from other implementations. It is not affiliated with Swidget or Home Assistant. See [development provenance](PROVENANCE.md).
+
+## Scope and Reason
+
+This is primarily a project for my own Home Assistant instance. I only have one Swiget Wi-Fi outlet, so scope is limited to outlets with no plans to support more Swiget products at this point. I found the [existing and unlicense Swiget](https://github.com/michaelkkehoe/haswidget2) integration to be of poor quality and possibly abandoned, so I had Codex start from scratch making an outlet-focused integration. If you only need outlets like me, feel free to use this project and submit issues if you find them.
 
 ## Supported behavior
 
@@ -13,6 +17,23 @@ A small Home Assistant integration for Swidget Wi-Fi outlets. It uses the manufa
 The primary device is **11616781 SWIDGET OUTLET W/WI-FI INSERT**, model `HK_PICO_1`, firmware `1.6.146`. Metadata, state, name, API off/on commands, independent HTTP readback, and WebSocket state-change events have been verified on that device. An idle listener and reopening its stream were also checked; testing ended with the outlet verified on. Manual button operation, measurements under load, network-outage recovery, Home Assistant installation, and Marketplace install/update remain unverified. See the [hardware validation record](docs/HARDWARE_VALIDATION.md). Automated tests use synthetic responses and local servers.
 
 This first release deliberately defers USB/environmental/motion insert entities, automatic discovery, dimmers, wall switches, timers, cameras, provisioning, and firmware management. Power is measured in watts, not accumulated kWh. Reload after changing hardware capabilities. See the [protocol specification](docs/PROTOCOL.md).
+
+## Set up a newly installed outlet
+
+Complete the outlet's physical and Wi-Fi setup before adding it to Home Assistant. This integration connects to an outlet that is already on your local network; it does not provision Wi-Fi, discover outlets automatically, or manage firmware.
+
+1. With the outlet installed and powered, fit the Wi-Fi Insert into the outlet.
+2. **Factory reset any Insert previously paired with the Swidget cloud/app before setting it up for local use.** Hold the button on the front of the outlet's **Wi-Fi Insert** for **12–15 seconds**, then release when its LED turns solid red. This erases its network credentials, settings, and automations. Wait for the white startup flashes to finish and the LED to flash green.
+3. A green flashing LED indicates discovery mode, which lasts five minutes. If it expires, remove and reinsert the Wi-Fi Insert to restart discovery mode.
+4. On a phone or tablet, open Wi-Fi settings and join the network with `Swidget` in its name. Stay connected if warned that it has no internet access.
+5. Open the setup portal that appears, or browse to `http://swidget.info`. Enter your home's **2.4 GHz Wi-Fi** network name (SSID) and password; optionally enter a device name.
+6. Select **Set Access Key** and choose a local access key. Save it for Home Assistant. Swidget's setup guide also instructs selecting **Enable HTTP (unencrypted) Access** before **Provision**; this integration uses HTTPS and WSS for its connections.
+7. Select **Provision** and wait for **Provision Successful**. Save the displayed device information, reconnect your phone to your home network, and confirm Home Assistant can reach the outlet. Find its address in the saved information or your router's DHCP/connected-device list.
+8. Add the integration using the steps below, supplying the saved access key (or leaving it blank if none is configured). Enter the bare IP address or hostname—without `https://`, a port, or a path.
+
+These steps follow Swidget's [local Wi-Fi setup guide](https://support.swidget.com/hc/en-us/articles/34515907503892-Swidget-Local-Getting-Connected) and [button factory-reset instructions](https://support.swidget.com/hc/en-us/articles/360058728552-Completing-a-factory-reset-on-an-Insert). Use the local setup portal for this workflow.
+
+A DHCP reservation is recommended after setup so the address remains stable.
 
 ## Install from your GitHub repository
 
@@ -38,6 +59,10 @@ HTTPS validates identity and obtains authoritative snapshots. WebSocket messages
 If unavailable, check power, Wi-Fi, routing, and the configured IP address. Missing measurements are unknown rather than zero. Enable the signal entity on the device's entity page if needed. Downloadable diagnostics omit access keys, addresses, names, and MAC identifiers. Home Assistant's standard warning about custom integrations remains expected.
 
 The device uses a local certificate; verification is disabled only for requests to the configured outlet. Use a trusted local network. Keys remain in Home Assistant config-entry storage and are not logged by this integration. Do not post private URLs, raw responses, or keys in [issues](https://github.com/mefranklin6/swidgetoutlets/issues).
+
+## Contributing
+
+Pull requests will be considered if they add fixes or features to Swidget outlets only. Feel free to take what's here and make it your own if you want to add additional devices.
 
 ## Development
 
