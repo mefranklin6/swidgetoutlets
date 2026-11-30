@@ -1,6 +1,6 @@
 # Development provenance
 
-This project was commissioned as an outlet-focused Home Assistant integration. An earlier effort modified Michael Kehoe's [haswidget2](https://github.com/michaelkkehoe/haswidget2), whose work and contributor reports motivated improvements in reliability and logging. That source was examined before this project began; this project is **not represented as a strict clean-room implementation**.
+This project was commissioned as an outlet-focused Home Assistant integration. An earlier effort attempted to modify Michael Kehoe's [haswidget2](https://github.com/michaelkkehoe/haswidget2) work and contributor reports motivated improvements but were not directly implemented or built upon. That source was examined before this project began, but it was determined starting from scratch was the way to go, especially considering that other version has no license.
 
 The runtime here was subsequently written anew against the sources below. It does not import the earlier integration or its client. The previous checkout and its Git history are not included in this standalone directory. No inference about the original author's licensing intentions is made.
 
@@ -23,4 +23,5 @@ Only interface identifiers and independently described behavior were carried int
 
 Thanks to Michael Kehoe for the earlier integration and `r0b0tb4c0n` for reporting excessive logging and missing awaits in that project. Their implementations and PR patches were not imported into this new runtime.
 
-The owner selected the MIT license for this project's newly authored material. [LICENSE](LICENSE) grants no rights in the old repository, manufacturer documentation, or dependencies. Dependencies keep their own licenses. This provenance statement records the process and does not certify legal clearance.
+ [LICENSE](LICENSE) grants no rights in the old repository, manufacturer documentation, or dependencies. Dependencies keep their own licenses. The license does grant you permission to take this work and expand upon it, sell it, make it your own, etc.
+
